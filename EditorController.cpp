@@ -12,15 +12,15 @@ void EditorController::newDocument(const std::string& name) {
     open(std::make_unique<Document>(name));
 }
 
-void EditorController::importDocument(const std::string& path) {
-    open(storage_->load(path));
+void EditorController::importDocument(const std::string& fileName) {
+    open(storage_->load(fileName));
 }
 
-void EditorController::exportDocument(const std::string& path) const {
+void EditorController::exportDocument(const std::string& fileName) const {
     if (!requireDocument()) {
         return;
     }
-    storage_->save(*document_, path);
+    storage_->save(*document_, fileName);
 }
 
 void EditorController::addShape(ShapeType type, const Point& where) {

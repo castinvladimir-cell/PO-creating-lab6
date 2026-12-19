@@ -15,7 +15,7 @@ target_compile_options(editor PRIVATE
         $<$<CXX_COMPILER_ID:MSVC>:/W4 /utf-8>
         $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wall -Wextra -Wpedantic>)
 
-# Каждый заголовок компилируется отдельно: так проверяется, что он сам подключает всё, что использует
+# Каждый заголовок компилируется отдельно. Проверяется, что он сам подключает всё, что использует
 file(GLOB HEADERS CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/*.h)
 set(HEADER_CHECKS)
 foreach (header ${HEADERS})

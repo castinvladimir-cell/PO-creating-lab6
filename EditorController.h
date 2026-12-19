@@ -14,8 +14,8 @@ class EditorController {   // контроллер: получает коман�
     EditorController(std::unique_ptr<IDocumentStorage> storage, std::shared_ptr<IDocumentObserver> view);
 
     void newDocument(const std::string& name);
-    void importDocument(const std::string& path);
-    void exportDocument(const std::string& path) const;
+    void importDocument(const std::string& fileName);
+    void exportDocument(const std::string& fileName) const;
     void addShape(ShapeType type, const Point& where);
     void removeShape(ShapeId id);
 

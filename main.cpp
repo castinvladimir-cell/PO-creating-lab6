@@ -9,19 +9,19 @@ using editor::Point;
 using editor::ShapeId;
 using editor::ShapeType;
 
-// Обработчики GUI. В настоящем редакторе их вызывали бы кнопки и пункты меню,
+ // Обработчики GUI. В настоящем редакторе их вызывали бы кнопки и пункты меню,
 // они только передают команду контроллеру и сами ничего не решают.
 
 void onNewDocumentClicked(EditorController& controller) {
     controller.newDocument("Без имени");
 }
 
-void onImportClicked(EditorController& controller, const std::string& path) {
-    controller.importDocument(path);
+void onImportClicked(EditorController& controller, const std::string& fileName) {
+    controller.importDocument(fileName);
 }
 
-void onExportClicked(const EditorController& controller, const std::string& path) {
-    controller.exportDocument(path);
+void onExportClicked(const EditorController& controller, const std::string& fileName) {
+    controller.exportDocument(fileName);
 }
 
 void onShapeToolClicked(EditorController& controller, ShapeType type, const Point& where) {
@@ -34,7 +34,7 @@ void onDeleteClicked(EditorController& controller, ShapeId id) {
 
 int main() {
     auto view = std::make_shared<editor::ConsoleView>();
-    EditorController controller(std::make_unique<editor::FileStorage>(), view);
+    EditorController controller(std::make_unique<editor::FileStorage>(".vec"), view);
 
     // Сеанс пользователя
     onNewDocumentClicked(controller);
@@ -42,8 +42,8 @@ int main() {
     onShapeToolClicked(controller, ShapeType::Rectangle, {30., 20.});
     onShapeToolClicked(controller, ShapeType::Line, {0., 50.});
     onDeleteClicked(controller, 2);
-    onExportClicked(controller, "picture.vec");
-    onImportClicked(controller, "old_picture.vec");
+    onExportClicked(controller, "picture");
+    onImportClicked(controller, "old_picture");
     onShapeToolClicked(controller, ShapeType::Circle, {5., 5.});
     return 0;
 }

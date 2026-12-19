@@ -16,7 +16,7 @@ std::string Circle::describe() const {
     return std::format("центр ({}, {}), радиус {}", center_.x, center_.y, radius_);
 }
 
-Rectangle::Rectangle(ShapeId id, const Point& topLeft, double width, double height)
+Rectangle::Rectangle(ShapeId id, const Point& topLeft, double width, double height)//noexcept
     : Shape{id}, topLeft_{topLeft}, width_{width}, height_{height} {}
 
 std::string Rectangle::name() const {

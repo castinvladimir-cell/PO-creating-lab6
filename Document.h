@@ -14,11 +14,11 @@ class Document {   // модель: документ владеет своими
     explicit Document(std::string name);
 
     const std::string& name() const;
-    ShapeId nextShapeId();                                                    // номер для нового примитива
+    ShapeId nextShapeId();                                                        // номер для нового примитива
     void addShape(std::unique_ptr<Shape> shape);
     bool removeShape(ShapeId id);
     std::size_t shapeCount() const;
-    void forEachShape(const std::function<void(const Shape&)>& visit) const;  // обход без выдачи контейнера наружу
+    void forEachShape(const std::function<void(const Shape&)>& visit) const;    // обход без выдачи контейнера наружу
     void subscribe(const std::weak_ptr<IDocumentObserver>& observer);          // наблюдатель не продлевает жизнь представления
 
   private:
